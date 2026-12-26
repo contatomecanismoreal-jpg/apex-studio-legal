@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside The Machine — Motores Diesel, Tanques Antigos &amp; Máquinas Exóticas</title>
+  <meta name="description" content="Inside The Machine / Mecanismo Real: motores a diesel extremos, tanques militares antigos, partidas a frio impossíveis e as máquinas mais exóticas da história da engenharia." />
+  <meta property="og:title" content="Inside The Machine — Mecanismo Real" />
+  <meta property="og:description" content="Motores diesel gigantes, tanques antigos, partidas a frio extremas e mecânica pesada sem enrolação." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://insidethemachine.com.br/" />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%230b0d10' stroke-width='5'/%3E%3Cpath d='M32 10v8M32 46v8M10 32h8M46 32h8M16.4 16.4l5.7 5.7M41.9 41.9l5.7 5.7M47.6 16.4l-5.7 5.7M22.1 41.9l-5.7 5.7' stroke='%230b0d10' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --bg-elevated: #12161c;
+      --bg-card: #161b23;
+      --border: #262f3d;
+      --text: #eef2f6;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-strong: #d97706;
+      --accent-glow: rgba(245, 158, 11, 0.24);
+      --danger: #ef4444;
+      --steel: #38bdf8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.12), transparent 38%),
+        radial-gradient(circle at 86% 22%, rgba(239, 68, 68, 0.08), transparent 34%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Chakra Petch', 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 12, 15, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #b45309);
+      display: grid;
+      place-items: center;
+      color: #0a0c0f;
+      box-shadow: 0 0 24px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand span small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+      background: #1d2430;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 82px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.8vw, 3.55rem);
+      line-height: 1.07;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 590px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #0a0c0f;
+      box-shadow: 0 8px 26px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Telemetry Panel */
+    .telemetry-card {
+      background: linear-gradient(180deg, #171d26 0%, #0f1319 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .telemetry-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--danger), var(--steel));
+    }
+
+    .telemetry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-pill {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .spec-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .spec-box .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-box .value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .spec-box .value span {
+      color: var(--accent);
+      font-size: 0.88rem;
+    }
+
+    .telemetry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mini-tag {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .telemetry-footer {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .section-head .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    /* Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Series Strip */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .series-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .series-item .code {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .series-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .series-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Channels */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .channel-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+
+    .channel-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      transform: translateY(-3px);
+    }
+
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .channel-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .channel-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .channel-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Legal Banner */
+    .app-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(56, 189, 248, 0.06));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .app-banner h3 {
+      font-size: 1.22rem;
+      margin-bottom: 6px;
+    }
+
+    .app-banner p {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 0.94rem;
+    }
+
+    .legal-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 34px 0 44px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards-3,
+      .series-grid {
+        grid-template-columns: 1fr;
+      }
+      .channels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <span>
+          INSIDE THE MACHINE
+          <small>Mecanismo Real • Força Diesel</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#sobre" data-i18n="nav_about">Sobre</a>
+        <a href="#series" data-i18n="nav_series">Séries</a>
+        <a href="#canais" data-i18n="nav_channels">Canais</a>
+        <a href="terms.html" data-i18n="nav_terms">Termos</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidade</a>
+      </nav>
+
+      <button class="lang-btn" id="langToggle" type="button">EN / PT</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="hero_badge">Motores Diesel • Tanques Antigos • Máquinas Exóticas</span>
+          </div>
+          <h1 data-i18n="hero_title">
+            O lado bruto e <span class="highlight">exótico</span> da força diesel.
+          </h1>
+          <p data-i18n="hero_desc">
+            De tanques militares históricos e partidas a frio extremas a motores diesel 2 tempos, monstros marítimos e projetos mecânicos bizarros que quase ninguém conhece — explicados em vídeos rápidos e diretos.
+          </p>
+          <div class="cta-row">
+            <a href="#canais" class="btn btn-primary" data-i18n="hero_cta_primary">Assistir nos canais oficiais</a>
+            <a href="#series" class="btn btn-secondary" data-i18n="hero_cta_secondary">Explorar os temas</a>
+          </div>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Painel do canal">
+          <div class="telemetry-header">
+            <span>DIESEL LAB // APEX STUDIO</span>
+            <span class="status-pill">NO AR</span>
+          </div>
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="label" data-i18n="spec_1_label">Especialidade</div>
+              <div class="value">DIESEL <span>BRUTO</span></div>
+            </div>
+            <div class="spec-box">
+              <div class="label" data-i18n="spec_2_label">Acervo</div>
+              <div class="value">TANQUES <span>&amp; RAROS</span></div>
+            </div>
+            <div class="spec-box">
+              <div class="label" data-i18n="spec_3_label">Formato</div>
+              <div class="value">9:16 <span>DIÁRIO</span></div>
+            </div>
+            <div class="spec-box">
+              <div class="label" data-i18n="spec_4_label">Idiomas</div>
+              <div class="value">PT-BR <span>&amp; EN</span></div>
+            </div>
+          </div>
+          <div class="telemetry-tags">
+            <span class="mini-tag">Cold Start</span>
+            <span class="mini-tag">Detroit 2T</span>
+            <span class="mini-tag">V12 T-34</span>
+            <span class="mini-tag">Napier Deltic</span>
+            <span class="mini-tag">Diesel Runaway</span>
+          </div>
+          <div class="telemetry-footer">
+            <span>insidethemachine.com.br</span>
+            <span data-i18n="spec_footer">Novos episódios todos os dias</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="pillars_eyebrow">DNA do canal</div>
+          <h2 data-i18n="pillars_title">Compressão pura, história real e zero enrolação</h2>
+          <p data-i18n="pillars_sub">
+            Mergulhamos na engenharia mais pesada já construída — dos cilindros gigantes de navios aos motores de guerra que sobreviveram décadas no barro e no gelo.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 data-i18n="card1_title">Motores Diesel Exóticos</h3>
+            <p data-i18n="card1_desc">
+              Detroit Diesel 2 tempos com blower, Napier Deltic em triângulo, pistões opostos, tratores cabeça-quente e projetos que desafiaram a lógica mecânica.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="12" width="20" height="7" rx="3.5"></rect>
+                <path d="M7 12V8h7l3 4"></path>
+                <line x1="14" y1="9" x2="22" y2="9"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="card2_title">Tanques &amp; Blindados Antigos</h3>
+            <p data-i18n="card2_desc">
+              Os segredos dos motores V12 de alumínio do T-34, blindados da Guerra Fria, transmissões pesadas de lagarta e partidas a ar comprimido em campo.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="card3_title">Partidas Extremas &amp; Gigantes</h3>
+            <p data-i18n="card3_desc">
+              Partida com cartucho de pólvora, pony motors, diesel runaway (motor disparado), freio motor Jake Brake e motores marítimos do tamanho de um prédio.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="series">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="series_eyebrow">Quadros do canal</div>
+          <h2 data-i18n="series_title">O que prende a atenção em segundos</h2>
+        </div>
+
+        <div class="series-grid">
+          <div class="series-item">
+            <div class="code">SÉRIE 01 // COLD START</div>
+            <h3 data-i18n="s1_title">Acordando Relíquias a Diesel</h3>
+            <p data-i18n="s1_desc">Por que motores antigos demoram, fumam e usam éter, velas aquecedoras ou maçarico para vencer o frio extremo.</p>
+          </div>
+          <div class="series-item">
+            <div class="code">SÉRIE 02 // ARMOR TECH</div>
+            <h3 data-i18n="s2_title">Por Dentro dos Tanques Históricos</h3>
+            <p data-i18n="s2_desc">Como engenheiros projetaram motores diesel capazes de mover 50 toneladas em terreno impossível.</p>
+          </div>
+          <div class="series-item">
+            <div class="code">SÉRIE 03 // EXOTIC DIESEL</div>
+            <h3 data-i18n="s3_title">Os Motores Mais Bizarros Já Feitos</h3>
+            <p data-i18n="s3_desc">De motores triangulares de 3 virabrequins a aviões diesel da década de 1930 que cruzavam oceanos.</p>
+          </div>
+          <div class="series-item">
+            <div class="code">SÉRIE 04 // REAL MECHANICS</div>
+            <h3 data-i18n="s4_title">Perigos &amp; Segredos da Linha Pesada</h3>
+            <p data-i18n="s4_desc">Diesel runaway, pressão de bicos injetores, turbos compostos e a física brutal do alto torque.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="canais">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="channels_eyebrow">Onde assistir</div>
+          <h2 data-i18n="channels_title">Acompanhe o Inside The Machine</h2>
+          <p data-i18n="channels_sub">
+            Shorts, Reels e vídeos verticais publicados diariamente nas principais plataformas.
+          </p>
+        </div>
+
+        <div class="channels-grid">
+          <a class="channel-card" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="channel-top">
+                <span class="channel-name">YouTube</span>
+                <span class="channel-tag">Shorts</span>
+              </div>
+              <p class="channel-tag" style="margin-top:8px;">Inside The Machine</p>
+            </div>
+            <span class="channel-link" data-i18n="open_channel">Abrir canal &rarr;</span>
+          </a>
+
+          <a class="channel-card" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="channel-top">
+                <span class="channel-name">Instagram</span>
+                <span class="channel-tag">Reels</span>
+              </div>
+              <p class="channel-tag" style="margin-top:8px;">@mecanismoreal</p>
+            </div>
+            <span class="channel-link" data-i18n="open_channel">Abrir canal &rarr;</span>
+          </a>
+
+          <a class="channel-card" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="channel-top">
+                <span class="channel-name">Facebook</span>
+                <span class="channel-tag">Reels</span>
+              </div>
+              <p class="channel-tag" style="margin-top:8px;">Mecanismo Real</p>
+            </div>
+            <span class="channel-link" data-i18n="open_channel">Abrir canal &rarr;</span>
+          </a>
+
+          <a class="channel-card" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="channel-top">
+                <span class="channel-name">TikTok</span>
+                <span class="channel-tag">Vídeos</span>
+              </div>
+              <p class="channel-tag" style="margin-top:8px;">Inside The Machine</p>
+            </div>
+            <span class="channel-link" data-i18n="open_channel">Abrir canal &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="app-banner">
+          <div>
+            <h3 data-i18n="legal_box_title">APEX Studio &amp; Documentação Oficial</h3>
+            <p data-i18n="legal_box_desc">
+              Este domínio hospeda a página oficial do projeto Inside The Machine / Mecanismo Real e os documentos legais da nossa ferramenta interna de publicação multiplataforma (APEX Studio).
+            </p>
+          </div>
+          <div class="legal-links">
+            <a href="terms.html" class="btn btn-secondary" data-i18n="btn_terms">Termos de Serviço</a>
+            <a href="privacy.html" class="btn btn-secondary" data-i18n="btn_privacy">Política de Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Inside The Machine &bull; Mecanismo Real. <span data-i18n="rights">Todos os direitos reservados.</span></div>
+      <div class="footer-links">
+        <a href="terms.html" data-i18n="nav_terms">Termos</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidade</a>
+        <a href="mailto:contato@insidethemachine.com.br">contato@insidethemachine.com.br</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const translations = {
+      pt: {
+        nav_about: 'Sobre',
+        nav_series: 'Séries',
+        nav_channels: 'Canais',
+        nav_terms: 'Termos',
+        nav_privacy: 'Privacidade',
+        hero_badge: 'Motores Diesel • Tanques Antigos • Máquinas Exóticas',
+        hero_title: 'O lado bruto e <span class="highlight">exótico</span> da força diesel.',
+        hero_desc: 'De tanques militares históricos e partidas a frio extremas a motores diesel 2 tempos, monstros marítimos e projetos mecânicos bizarros que quase ninguém conhece — explicados em vídeos rápidos e diretos.',
+        hero_cta_primary: 'Assistir nos canais oficiais',
+        hero_cta_secondary: 'Explorar os temas',
+        spec_1_label: 'Especialidade',
+        spec_2_label: 'Acervo',
+        spec_3_label: 'Formato',
+        spec_4_label: 'Idiomas',
+        spec_footer: 'Novos episódios todos os dias',
+        pillars_eyebrow: 'DNA do canal',
+        pillars_title: 'Compressão pura, história real e zero enrolação',
+        pillars_sub: 'Mergulhamos na engenharia mais pesada já construída — dos cilindros gigantes de navios aos motores de guerra que sobreviveram décadas no barro e no gelo.',
+        card1_title: 'Motores Diesel Exóticos',
+        card1_desc: 'Detroit Diesel 2 tempos com blower, Napier Deltic em triângulo, pistões opostos, tratores cabeça-quente e projetos que desafiaram a lógica mecânica.',
+        card2_title: 'Tanques & Blindados Antigos',
+        card2_desc: 'Os segredos dos motores V12 de alumínio do T-34, blindados da Guerra Fria, transmissões pesadas de lagarta e partidas a ar comprimido em campo.',
+        card3_title: 'Partidas Extremas & Gigantes',
+        card3_desc: 'Partida com cartucho de pólvora, pony motors, diesel runaway (motor disparado), freio motor Jake Brake e motores marítimos do tamanho de um prédio.',
+        series_eyebrow: 'Quadros do canal',
+        series_title: 'O que prende a atenção em segundos',
+        s1_title: 'Acordando Relíquias a Diesel',
+        s1_desc: 'Por que motores antigos demoram, fumam e usam éter, velas aquecedoras ou maçarico para vencer o frio extremo.',
+        s2_title: 'Por Dentro dos Tanques Históricos',
+        s2_desc: 'Como engenheiros projetaram motores diesel capazes de mover 50 toneladas em terreno impossível.',
+        s3_title: 'Os Motores Mais Bizarros Já Feitos',
+        s3_desc: 'De motores triangulares de 3 virabrequins a aviões diesel da década de 1930 que cruzavam oceanos.',
+        s4_title: 'Perigos & Segredos da Linha Pesada',
+        s4_desc: 'Diesel runaway, pressão de bicos injetores, turbos compostos e a física brutal do alto torque.',
+        channels_eyebrow: 'Onde assistir',
+        channels_title: 'Acompanhe o Inside The Machine',
+        channels_sub: 'Shorts, Reels e vídeos verticais publicados diariamente nas principais plataformas.',
+        open_channel: 'Abrir canal &rarr;',
+        legal_box_title: 'APEX Studio & Documentação Oficial',
+        legal_box_desc: 'Este domínio hospeda a página oficial do projeto Inside The Machine / Mecanismo Real e os documentos legais da nossa ferramenta interna de publicação multiplataforma (APEX Studio).',
+        btn_terms: 'Termos de Serviço',
+        btn_privacy: 'Política de Privacidade',
+        rights: 'Todos os direitos reservados.'
+      },
+      en: {
+        nav_about: 'About',
+        nav_series: 'Series',
+        nav_channels: 'Channels',
+        nav_terms: 'Terms',
+        nav_privacy: 'Privacy',
+        hero_badge: 'Diesel Engines • Vintage Tanks • Exotic Machines',
+        hero_title: 'The raw and <span class="highlight">exotic</span> side of diesel power.',
+        hero_desc: 'From historic military tanks and brutal cold starts to screaming 2-stroke diesels, giant ship engines, and bizarre mechanical machines almost nobody knows — explained in fast, visual breakdowns.',
+        hero_cta_primary: 'Watch on official channels',
+        hero_cta_secondary: 'Explore topics',
+        spec_1_label: 'Focus',
+        spec_2_label: 'Archive',
+        spec_3_label: 'Format',
+        spec_4_label: 'Languages',
+        spec_footer: 'New episodes every day',
+        pillars_eyebrow: 'Channel DNA',
+        pillars_title: 'Pure compression, real history, zero fluff',
+        pillars_sub: 'We dive into the heaviest engineering ever built — from building-sized marine cylinders to wartime tank engines built to survive mud, frost, and decades of abuse.',
+        card1_title: 'Exotic Diesel Engines',
+        card1_desc: 'Screaming 2-stroke Detroit Diesels, triangular Napier Deltic engines, opposed-piston monsters, hot-bulb tractors, and designs that defied conventional mechanics.',
+        card2_title: 'Vintage Tanks & Armor',
+        card2_desc: 'Inside the T-34 aluminum V12 diesel, Cold War armored beasts, heavy tracked transmissions, and compressed-air battlefield starting systems.',
+        card3_title: 'Extreme Starts & Giants',
+        card3_desc: 'Shotgun-shell Coffman starters, pony motors, diesel runaway physics, Jake Brake sound mechanics, and massive marine and locomotive diesels.',
+        series_eyebrow: 'Featured series',
+        series_title: 'Hooks that grab attention in seconds',
+        s1_title: 'Waking Up Diesel Relics',
+        s1_desc: 'Why vintage diesels roar, smoke, and rely on ether, glow plugs, or blowtorches to beat freezing temperatures.',
+        s2_title: 'Inside Historic Tanks',
+        s2_desc: 'How engineers designed diesel powerplants capable of hauling 50 tons of steel across impossible terrain.',
+        s3_title: 'The Most Bizarre Engines Ever Built',
+        s3_desc: 'From three-crankshaft triangle engines to 1930s diesel aircraft that crossed oceans.',
+        s4_title: 'Heavy-Duty Dangers & Secrets',
+        s4_desc: 'Diesel runaway, extreme injector pressures, compound turbos, and the raw physics of massive torque.',
+        channels_eyebrow: 'Where to watch',
+        channels_title: 'Follow Inside The Machine',
+        channels_sub: 'Daily Shorts, Reels, and vertical videos published across major platforms.',
+        open_channel: 'Open channel &rarr;',
+        legal_box_title: 'APEX Studio & Official Documentation',
+        legal_box_desc: 'This domain hosts the official website for Inside The Machine / Mecanismo Real and the legal documentation for our internal multi-platform publishing tool (APEX Studio).',
+        btn_terms: 'Terms of Service',
+        btn_privacy: 'Privacy Policy',
+        rights: 'All rights reserved.'
+      }
+    };
+
+    let currentLang = 'pt';
+    const langBtn = document.getElementById('langToggle');
+
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
