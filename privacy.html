@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — APEX Studio</title>
+  <meta name="description" content="Official Privacy Policy for APEX Studio including OAuth 2.0, Google API Limited Use, Meta, and TikTok disclosures." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#05070D" />
+  <link rel="canonical" href="https://insidethemachine.com.br/privacy.html" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070D;
+      --card: rgba(14, 19, 32, 0.88);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #F4F7FC;
+      --muted: #9AA6BC;
+      --cyan: #00E5FF;
+      --magenta: #FF2A6D;
+      --green: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(0, 229, 255, 0.1), transparent 34%),
+        radial-gradient(circle at 90% 10%, rgba(255, 42, 109, 0.1), transparent 34%);
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 13, 0.88);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .nav-links { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; font-size: 0.88rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a.current { color: var(--text); font-weight: 600; }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(255, 42, 109, 0.25));
+      color: #FFF;
+    }
+    main { padding: 40px 0 64px; }
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+    }
+    .updated {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 16px; line-height: 1.2; }
+    h2 { font-size: 1.14rem; margin: 26px 0 8px; color: #FFFFFF; }
+    p, li { color: #CBD6EA; font-size: 0.95rem; margin-bottom: 10px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    .callout {
+      background: rgba(0, 229, 255, 0.06);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .callout strong { color: #FFFFFF; }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .action-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .action-card strong { display: block; color: #FFFFFF; margin-bottom: 4px; font-size: 0.95rem; }
+    .action-card span { display: block; color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+    .form-box {
+      background: rgba(4, 7, 13, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    input, select {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #FFF;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    option { background: #0D111C; color: #FFF; }
+    .btn-del {
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #05070D;
+      border: none;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.9rem;
+      color: #D1FAE5;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; color: #FFFFFF; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .doc-card { padding: 22px; }
+      .action-grid, .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img class="brand-img" src="logo.png" alt="APEX Studio" />
+        <span>APEX Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html" class="">Terms</a>
+        <a href="privacy.html" class="current">Privacy</a>
+        <a href="data-deletion.html" class="">Data Deletion</a>
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-card">
+      <div id="content-pt" class="lang-content active">
+        <span class="updated">Última atualização: Dezembro de 2026</span>
+        <h1>Política de Privacidade — APEX Studio</h1>
+        
+<p>Esta Política de Privacidade explica de forma clara como o <strong>APEX Studio</strong> (<strong>https://insidethemachine.com.br</strong>) acessa, utiliza, protege e exclui informações quando você utiliza nosso site e nossas integrações oficiais com <strong>TikTok, Meta (Instagram e Facebook), Google/YouTube e X</strong>.</p>
+
+<h2>1. Dados Acessados via OAuth 2.0</h2>
+<p>O APEX Studio utiliza exclusivamente autenticação oficial OAuth 2.0. <strong>Nunca</strong> solicitamos, vemos ou armazenamos a senha de nenhuma conta social. Acessamos apenas o mínimo estritamente autorizado por você nos escopos aprovados:</p>
+<ul>
+  <li><strong>Identificação básica da conta:</strong> identificador único (Open ID / Channel ID / Page ID), nome de exibição e imagem de perfil para exibir qual conta está conectada.</li>
+  <li><strong>Tokens de autorização OAuth 2.0:</strong> credenciais temporárias e revogáveis utilizadas exclusivamente para executar uploads de vídeos ou consultar status de publicação iniciados por você.</li>
+  <li><strong>Mídia e metadados de publicação:</strong> arquivos de vídeo MP4, títulos, legendas, hashtags e configurações de privacidade selecionados voluntariamente pelo criador.</li>
+</ul>
+
+<h2>2. Como Utilizamos os Dados</h2>
+<p>As informações obtidas via APIs oficiais são utilizadas estritamente para autenticar sua sessão, exibir a conta conectada na interface e publicar vídeos ou rascunhos mediante ação explícita do criador. <strong>Não vendemos, alugamos nem compartilhamos</strong> dados de usuários com corretores de dados ou redes de publicidade, e <strong>não utilizamos</strong> dados privados de usuários de APIs para treinar modelos generalizados de inteligência artificial.</p>
+
+<div class="callout">
+  <strong>Conformidade com Google API Services (Limited Use):</strong><br />
+  O uso e a transferência pelo APEX Studio de informações recebidas das APIs do Google para qualquer outro aplicativo aderem estritamente à <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Política de Dados de Usuário dos Serviços de API do Google (Google API Services User Data Policy)</a>, incluindo os requisitos de <strong>Uso Limitado (Limited Use)</strong>. Consulte também a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
+</div>
+
+<h2>3. Armazenamento, Retenção e Segurança</h2>
+<ul>
+  <li>Todo tráfego entre seu dispositivo, o site e as APIs oficiais ocorre sob criptografia <strong>HTTPS/TLS</strong>.</li>
+  <li>Tokens de acesso são mantidos apenas enquanto a conexão permanecer ativa e são descartados imediatamente após expiração, desconexão ou revogação.</li>
+  <li>Arquivos temporários de mídia usados durante o envio são removidos após a conclusão da publicação.</li>
+</ul>
+
+<h2>4. Revogação de Acesso e Exclusão de Dados (LGPD / GDPR / Meta / Google / TikTok)</h2>
+<p>Você tem controle total sobre seus dados e pode revogar permissões ou solicitar a exclusão definitiva de todas as informações associadas à sua conta a qualquer momento:</p>
+<ul>
+  <li><strong>Página dedicada de Exclusão de Dados:</strong> acesse <a href="data-deletion.html">https://insidethemachine.com.br/data-deletion.html</a> para instruções passo a passo por plataforma e geração imediata de protocolo de exclusão.</li>
+  <li><strong>Revogação direta no Google/YouTube:</strong> gerencie permissões em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+  <li><strong>Solicitação por e-mail:</strong> envie mensagem para <strong>contato@insidethemachine.com.br</strong>; atendemos em até 7 dias úteis.</li>
+</ul>
+
+<h2>5. Atualizações desta Política</h2>
+<p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir evoluções técnicas ou exigências legais (como a LGPD). A versão vigente permanece sempre publicada nesta URL dedicada.</p>
+
+      </div>
+
+      <div id="content-en" class="lang-content">
+        <span class="updated">Last updated: December 2026</span>
+        <h1>Privacy Policy — APEX Studio</h1>
+        
+<p>This Privacy Policy transparently describes how <strong>APEX Studio</strong> (<strong>https://insidethemachine.com.br</strong>) accesses, uses, stores, protects, and deletes information when you use our website and official API integrations with <strong>TikTok, Meta (Instagram &amp; Facebook), Google/YouTube, and X</strong>.</p>
+
+<h2>1. Information We Access via OAuth 2.0</h2>
+<p>APEX Studio relies exclusively on official OAuth 2.0 flows. We <strong>never</strong> request, view, or store your social media passwords. We access only the minimum data permitted by the scopes you explicitly approve:</p>
+<ul>
+  <li><strong>Basic account identifiers:</strong> platform user/channel/page ID, display name, and avatar solely to identify your connected profile inside the studio.</li>
+  <li><strong>OAuth 2.0 tokens:</strong> temporary, revocable tokens used exclusively to execute video uploads, draft creations, and publishing status checks initiated by you.</li>
+  <li><strong>User-selected media &amp; metadata:</strong> MP4 video files, captions, titles, and privacy settings explicitly selected by the creator for upload.</li>
+</ul>
+
+<h2>2. How We Use Information</h2>
+<p>Information received through official APIs is used strictly to authenticate your session, display your connected account, and publish videos at your explicit direction. We <strong>never sell, rent, or transfer</strong> user data to third-party advertisers or data brokers, and we <strong>do not</strong> use private API user data to train generalized AI or machine learning models.</p>
+
+<div class="callout">
+  <strong>Google API Services User Data Policy &amp; Limited Use Disclosure:</strong><br />
+  APEX Studio's use and transfer to any other app of information received from Google APIs will strictly adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements. Please also review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+</div>
+
+<h2>3. Security and Data Retention</h2>
+<ul>
+  <li>All communications are encrypted in transit using enforced <strong>HTTPS/TLS</strong>.</li>
+  <li>OAuth tokens are stored only for the active lifetime of your authorized connection and deleted immediately upon logout, expiration, or revocation.</li>
+  <li>Temporary media buffers used during upload are purged once transfer completes.</li>
+</ul>
+
+<h2>4. Access Revocation and User Data Deletion</h2>
+<p>You retain full rights to revoke access and request deletion of all data associated with your account at any time:</p>
+<ul>
+  <li><strong>Dedicated User Data Deletion Page:</strong> visit <a href="data-deletion.html">https://insidethemachine.com.br/data-deletion.html</a> for step-by-step revocation links per platform and instant deletion request tracking.</li>
+  <li><strong>Google / YouTube Revocation:</strong> revoke access directly at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+  <li><strong>Direct Privacy Contact:</strong> email <strong>contato@insidethemachine.com.br</strong>; all verified deletion requests are completed within 7 business days.</li>
+</ul>
+
+<h2>5. Policy Updates</h2>
+<p>We may periodically update this Privacy Policy to reflect platform compliance updates or applicable privacy laws (including LGPD and GDPR). The current version is always published at this dedicated URL.</p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 APEX Studio • <a href="https://insidethemachine.com.br/">insidethemachine.com.br</a> •
+      <a href="terms.html">Terms of Service</a> • <a href="privacy.html">Privacy Policy</a> • <a href="data-deletion.html">Data Deletion</a>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_LOGO = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300E5FF%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FF2A6D%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2250%2C8%2092%2C84%208%2C84%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2242%2C40%2068%2C55%2042%2C70%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E";
+    document.querySelectorAll('.brand-img').forEach((img) => {
+      img.addEventListener('error', function () {
+        if (this.dataset.fallbackApplied) return;
+        this.dataset.fallbackApplied = '1';
+        this.src = FALLBACK_LOGO;
+      });
+    });
+
+    function setLang(lang, savePref = true) {
+      const l = lang === 'en' ? 'en' : 'pt';
+      if (savePref) {
+        try { localStorage.setItem('apex_lang', l); } catch (e) {}
+      }
+      document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+      document.getElementById('btn-pt').classList.toggle('active', l === 'pt');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('content-pt').classList.toggle('active', l === 'pt');
+      document.getElementById('content-en').classList.toggle('active', l === 'en');
+    }
+
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('apex_lang'); } catch (e) {}
+      if (saved === 'pt' || saved === 'en') {
+        setLang(saved, false);
+      } else {
+        const browserLang = (navigator.language || 'pt').toLowerCase();
+        setLang(browserLang.startsWith('pt') ? 'pt' : 'en', false);
+      }
+    })();
+    
+  </script>
+</body>
+</html>

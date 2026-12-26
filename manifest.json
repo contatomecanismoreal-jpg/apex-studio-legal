@@ -1,0 +1,17 @@
+{
+  "name": "APEX Studio",
+  "short_name": "APEX Studio",
+  "description": "Multi-platform short-form video publishing studio with official OAuth 2.0 integrations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070D",
+  "theme_color": "#05070D",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

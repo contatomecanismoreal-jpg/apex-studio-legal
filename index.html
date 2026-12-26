@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX Studio — Plataforma Multiplataforma de Publicação de Vídeos</title>
+  <meta name="description" content="APEX Studio (insidethemachine.com.br) é o hub oficial para criadores organizarem, revisarem e publicarem vídeos curtos via APIs oficiais OAuth 2.0 no TikTok, Instagram Reels, Facebook Reels, YouTube Shorts e X." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#05070D" />
+  <link rel="canonical" href="https://insidethemachine.com.br/" />
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="APEX Studio" />
+  <meta property="og:url" content="https://insidethemachine.com.br/" />
+  <meta property="og:title" content="APEX Studio — Multi-Platform Video Publishing Studio" />
+  <meta property="og:description" content="Organize, revise e publique vídeos curtos com segurança no TikTok, Instagram Reels, Facebook Reels, YouTube Shorts e X via OAuth 2.0 oficial." />
+  <meta property="og:image" content="https://insidethemachine.com.br/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="APEX Studio — Multi-Platform Video Publishing Studio" />
+  <meta name="twitter:description" content="Hub oficial para criadores com autenticação OAuth 2.0, controle total de privacidade e conformidade multiplataforma." />
+  <meta name="twitter:image" content="https://insidethemachine.com.br/logo.png" />
+
+  <!-- Icons & PWA -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Structured Data (JSON-LD) for Search Engines & Platform Crawlers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "APEX Studio",
+        "url": "https://insidethemachine.com.br/",
+        "logo": "https://insidethemachine.com.br/logo.png",
+        "email": "contato@insidethemachine.com.br"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "APEX Studio",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows, Web",
+        "url": "https://insidethemachine.com.br/",
+        "description": "Multi-platform short-form video preparation, metadata review, and official OAuth 2.0 publishing workspace for TikTok, Instagram Reels, Facebook Reels, YouTube Shorts, and X.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #05070D;
+      --bg-surface: rgba(13, 18, 30, 0.78);
+      --bg-surface-strong: rgba(16, 22, 37, 0.92);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F7FC;
+      --text-muted: #98A5BC;
+      --cyan: #00E5FF;
+      --magenta: #FF2A6D;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(0, 229, 255, 0.13), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(255, 42, 109, 0.13), transparent 36%),
+        linear-gradient(180deg, #05070D 0%, #080C15 52%, #05070D 100%);
+    }
+
+    /* Subtle architectural grid backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at 50% 20%, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 20%, black 20%, transparent 78%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 7, 13, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.32));
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.legal-link { color: #D8E2F4; font-size: 0.84rem; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(255, 42, 109, 0.24));
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #00A8E8 55%, var(--magenta));
+      color: #04070D;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.22);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 38px rgba(0, 229, 255, 0.36);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Hero */
+    .hero { padding: 48px 0 38px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .hero-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.3));
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #FFFFFF 12%, var(--cyan) 62%, var(--magenta) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 590px;
+    }
+
+    .platform-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .p-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #DCE6F7;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Pix Card on Main Screen */
+    .pix-hero-card {
+      margin-top: 24px;
+      background: linear-gradient(145deg, rgba(14, 24, 38, 0.94), rgba(10, 14, 25, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pix-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 92% 12%, rgba(0, 229, 255, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .pix-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pix-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .pix-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .pix-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .pix-key-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(4, 7, 13, 0.82);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px 8px 14px;
+      flex-wrap: wrap;
+    }
+
+    .pix-key-meta {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .pix-key-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .pix-key-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.05em;
+      user-select: all;
+    }
+
+    .btn-pix {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #02140D;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-pix:hover { filter: brightness(1.1); }
+    .btn-pix.copied { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #031018; }
+
+    /* Interactive Multi-Platform Studio Hub */
+    .studio-window {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots { display: flex; gap: 7px; }
+    .window-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #FF5F56; }
+    .dot-y { background: #FFBD2E; }
+    .dot-g { background: #27C93F; }
+
+    .window-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .platform-selector {
+      display: flex;
+      gap: 6px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .platform-selector::-webkit-scrollbar { display: none; }
+
+    .plat-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .plat-btn:hover { color: #FFF; border-color: rgba(255,255,255,0.22); }
+
+    .plat-btn.active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(255, 42, 109, 0.2));
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.14);
+    }
+
+    .window-body { padding: 18px; }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sim-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .sim-api-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .queue-item:last-child { margin-bottom: 0; }
+
+    .queue-info strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .queue-info span {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-live { color: #6EE7B7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.32); }
+    .pill-ready { color: var(--cyan); background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.28); }
+    .pill-review { color: #F9A8D4; background: rgba(255, 42, 109, 0.14); border: 1px solid rgba(255, 42, 109, 0.3); }
+
+    .scope-box {
+      margin-top: 12px;
+      background: rgba(4, 7, 13, 0.74);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .scope-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .scope-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #A5F3FC;
+      word-break: break-word;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric-box {
+      background: rgba(4, 7, 13, 0.68);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .metric-box strong { display: block; font-size: 0.98rem; color: #FFFFFF; }
+    .metric-box span { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Trust Strip */
+    .trust-strip {
+      margin: 14px 0 48px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #D6E0F0;
+    }
+
+    .trust-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section { padding: 44px 0; }
+    .section-head { max-width: 720px; margin-bottom: 26px; }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .section-sub { color: var(--text-muted); font-size: 0.97rem; }
+
+    /* Spotlight Cards */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.11), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 229, 255, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .card:hover::after { opacity: 1; }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--magenta);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* Compliance Box */
+    .compliance-box {
+      background: linear-gradient(145deg, rgba(14, 20, 34, 0.94), rgba(9, 13, 22, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .compliance-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .compliance-list li {
+      font-size: 0.91rem;
+      color: #D7E1F1;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .check { color: var(--green); font-weight: 800; }
+
+    .legal-quick-card {
+      background: rgba(4, 7, 13, 0.74);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legal-quick-card a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .legal-quick-card a:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 24px;
+      background: rgba(3, 5, 10, 0.78);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a { color: #D0DAEC; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Smooth Reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .compliance-box { grid-template-columns: 1fr; }
+      .platforms-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .bento-grid, .platforms-grid, .trust-strip { grid-template-columns: 1fr; }
+      .hero { padding-top: 28px; }
+      .hero-brand-lockup { flex-direction: column; align-items: flex-start; }
+      .metric-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="/" class="brand" aria-label="APEX Studio Home">
+        <img class="brand-img" src="logo.png" alt="APEX Studio Logo" />
+        <span>APEX Studio</span>
+        <span class="brand-tag">MULTI-PLATFORM</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#platforms" data-i18n="nav_platforms">Plataformas</a>
+        <a href="#features" data-i18n="nav_features">Recursos</a>
+        <a href="#security" data-i18n="nav_security">Conformidade</a>
+        <a href="terms.html" class="legal-link" data-i18n="nav_terms">Termos</a>
+        <a href="privacy.html" class="legal-link" data-i18n="nav_privacy">Privacidade</a>
+        <a href="data-deletion.html" class="legal-link" data-i18n="nav_deletion">Exclusão de Dados</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btn-pt" onclick="setLanguage('pt')">PT</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span data-i18n="eyebrow">Hub Oficial de Publicação • APIs Oficiais &amp; OAuth 2.0</span>
+          </div>
+
+          <div class="hero-brand-lockup">
+            <img class="hero-logo brand-img" src="logo.png" alt="Emblema APEX Studio" />
+            <h1>
+              <span class="gradient-text">APEX Studio</span><br />
+              <span data-i18n="hero_title">Um único estúdio para todas as suas plataformas de vídeo.</span>
+            </h1>
+          </div>
+
+          <p class="hero-subtitle" data-i18n="hero_sub">
+            Prepare, revise metadados, defina privacidade e publique vídeos curtos com segurança em múltiplas redes sociais usando fluxos oficiais OAuth 2.0 — sempre sob controle total do criador.
+          </p>
+
+          <div class="platform-pills" aria-label="Supported Platforms">
+            <span class="p-pill">TikTok Content Posting API</span>
+            <span class="p-pill">Instagram Reels</span>
+            <span class="p-pill">Facebook Reels</span>
+            <span class="p-pill">YouTube Shorts</span>
+            <span class="p-pill">X Video</span>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#platforms" class="btn btn-primary" data-i18n="cta_platforms">Ver Integrações Oficiais</a>
+            <a href="#security" class="btn btn-secondary" data-i18n="cta_security">Transparência &amp; APIs</a>
+          </div>
+
+          <!-- Pix Donation Card directly on the Main Screen -->
+          <div class="pix-hero-card" id="doacao">
+            <div class="pix-header">
+              <div class="pix-title">
+                <span>💚</span>
+                <span data-i18n="pix_title">Apoie o APEX Studio via Pix</span>
+              </div>
+              <span class="pix-badge" data-i18n="pix_badge">DOAÇÃO VOLUNTÁRIA</span>
+            </div>
+            <p class="pix-desc" data-i18n="pix_desc">
+              Curtiu o projeto? Qualquer contribuição ajuda a manter o domínio, a infraestrutura e novas integrações para criadores.
+            </p>
+            <div class="pix-key-row">
+              <div class="pix-key-meta">
+                <span class="pix-key-label" data-i18n="pix_label">Chave Pix (Copia e Cola)</span>
+                <span class="pix-key-value" id="pixKeyText">48069611839</span>
+              </div>
+              <button type="button" class="btn-pix" id="copyPixBtn" onclick="copyPixKey()">
+                <span id="copyPixIcon">📋</span>
+                <span id="copyPixLabel" data-i18n="pix_copy">Copiar Chave Pix</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Multi-Platform Publishing Inspector -->
+        <div class="studio-window" aria-label="APEX Studio Multi-Platform Inspector">
+          <div class="window-top">
+            <div class="window-dots">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <div class="window-title">APEX Studio v2 • insidethemachine.com.br</div>
+          </div>
+
+          <div class="platform-selector" role="tablist" aria-label="Select social platform">
+            <button type="button" class="plat-btn active" onclick="selectPlatform('tiktok', this)">TikTok</button>
+            <button type="button" class="plat-btn" onclick="selectPlatform('instagram', this)">Instagram Reels</button>
+            <button type="button" class="plat-btn" onclick="selectPlatform('facebook', this)">Facebook Reels</button>
+            <button type="button" class="plat-btn" onclick="selectPlatform('youtube', this)">YouTube Shorts</button>
+            <button type="button" class="plat-btn" onclick="selectPlatform('x', this)">X / Twitter</button>
+          </div>
+
+          <div class="window-body">
+            <div class="sim-header">
+              <div class="sim-title" id="simTitle">TikTok Direct &amp; Inbox Publishing</div>
+              <span class="sim-api-tag" id="simApiTag">Content Posting API v2</span>
+            </div>
+
+            <div class="queue-item">
+              <div class="queue-info">
+                <strong id="simStep1Title">Autenticação OAuth 2.0 Oficial</strong>
+                <span id="simStep1Sub">Consentimento explícito na tela oficial do TikTok sem senhas</span>
+              </div>
+              <span class="status-pill pill-live">OAuth 2.0</span>
+            </div>
+
+            <div class="queue-item">
+              <div class="queue-info">
+                <strong id="simStep2Title">Revisão Pré-Publicação do Criador</strong>
+                <span id="simStep2Sub">Privacidade, comentários, dueto/costura e legenda escolhidos manualmente</span>
+              </div>
+              <span class="status-pill pill-ready" id="simStep2Pill">Creator UX</span>
+            </div>
+
+            <div class="queue-item">
+              <div class="queue-info">
+                <strong id="simStep3Title">Envio Seguro em Chunks (HTTPS/TLS)</strong>
+                <span id="simStep3Sub">Upload MP4/H.264 com confirmação de status em tempo real</span>
+              </div>
+              <span class="status-pill pill-review">Verified TLS</span>
+            </div>
+
+            <div class="scope-box">
+              <span class="scope-label" data-i18n="scope_label">Escopos Mínimos Solicitados (Least Privilege)</span>
+              <code class="scope-code" id="simScopes">user.info.basic • video.publish • video.upload</code>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-box">
+                <strong id="simFormat">9:16 • 1080p</strong>
+                <span data-i18n="m_format">Formato Ideal</span>
+              </div>
+              <div class="metric-box">
+                <strong id="simAuth">OAuth 2.0</strong>
+                <span data-i18n="m_auth">Protocolo</span>
+              </div>
+              <div class="metric-box">
+                <strong id="simControl">100%</strong>
+                <span data-i18n="m_control">Ação do Criador</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Signals -->
+    <div class="container reveal">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <span data-i18n="trust_1">HTTPS obrigatório com TLS válido</span>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔑</div>
+          <span data-i18n="trust_2">OAuth 2.0 oficial • zero senhas</span>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🗑️</div>
+          <span data-i18n="trust_3">Exclusão de dados em página dedicada</span>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🌐</div>
+          <span data-i18n="trust_4">Conformidade TikTok, Meta e Google</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Platform Architecture -->
+    <section id="platforms" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="plat_kicker">Ecossistema Multiplataforma</div>
+          <h2 data-i18n="plat_title">Preparado para aprovação e operação nas principais APIs do mundo</h2>
+          <p class="section-sub" data-i18n="plat_sub">
+            O APEX Studio padroniza seu fluxo de publicação respeitando individualmente as regras de autenticação, permissões e revisão de cada plataforma.
+          </p>
+        </div>
+
+        <div class="platforms-grid">
+          <article class="card spotlight">
+            <span class="card-badge">TikTok API v2</span>
+            <h3>TikTok</h3>
+            <p data-i18n="pc_tiktok">Suporte à Content Posting API com consulta de creator_info, escolha explícita de privacidade e envio como rascunho ou publicação direta.</p>
+          </article>
+
+          <article class="card spotlight">
+            <span class="card-badge">Meta Graph API</span>
+            <h3>Instagram &amp; Facebook</h3>
+            <p data-i18n="pc_meta">Integração para Instagram Reels e Páginas do Facebook via Facebook Login OAuth, respeitando permissões granulares e exclusão de dados.</p>
+          </article>
+
+          <article class="card spotlight">
+            <span class="card-badge">YouTube Data API v3</span>
+            <h3>YouTube Shorts</h3>
+            <p data-i18n="pc_yt">Upload autorizado via Google OAuth 2.0 em estrita conformidade com a Política de Dados de Usuário e Requisitos de Uso Limitado do Google.</p>
+          </article>
+
+          <article class="card spotlight">
+            <span class="card-badge">Multi-Channel</span>
+            <h3>X &amp; Expansões</h3>
+            <p data-i18n="pc_x">Arquitetura modular pronta para publicação de clipes curtos no X e novas redes sociais, centralizando legendas e status num só painel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="feat_kicker">Engenharia de Produção</div>
+          <h2 data-i18n="feat_title">Do arquivo final ao vídeo publicado sem perder controle</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card spotlight">
+            <span class="card-badge">Pre-Flight Check</span>
+            <h3 data-i18n="f1_t">Validação Automática de Mídia</h3>
+            <p data-i18n="f1_p">Verifica resolução 9:16, codec MP4/H.264, taxa de quadros e tamanho do arquivo antes de iniciar o upload em cada plataforma.</p>
+          </article>
+
+          <article class="card spotlight">
+            <span class="card-badge">Creator First</span>
+            <h3 data-i18n="f2_t">Zero Publicação Oculta</h3>
+            <p data-i18n="f2_p">Nenhuma postagem ocorre sem confirmação do criador. Legendas, visibilidade e opções de interação permanecem sempre transparentes.</p>
+          </article>
+
+          <article class="card spotlight">
+            <span class="card-badge">Data Minimization</span>
+            <h3 data-i18n="f3_t">Uso Estrito dos Dados da API</h3>
+            <p data-i18n="f3_p">Os dados obtidos das APIs do TikTok, Meta e Google são usados exclusivamente para autenticar e publicar os vídeos solicitados pelo usuário.</p>
+          </article>
+
+          <article class="card spotlight">
+            <span class="card-badge">Revocable Access</span>
+            <h3 data-i18n="f4_t">Revogação Imediata &amp; LGPD</h3>
+            <p data-i18n="f4_p">O titular pode desconectar sua conta a qualquer momento diretamente na plataforma social ou solicitar remoção completa via página dedicada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section id="workflow" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="wf_kicker">Como Funciona</div>
+          <h2 data-i18n="wf_title">Fluxo transparente em 3 passos</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card spotlight">
+            <span class="step-num">01 / CONNECT</span>
+            <h3 data-i18n="s1_t">Autorize via OAuth 2.0</h3>
+            <p data-i18n="s1_p">Conecte sua conta TikTok, Meta (Instagram/Facebook), YouTube ou X nas telas oficiais de consentimento sem nunca informar sua senha ao APEX Studio.</p>
+          </div>
+          <div class="card spotlight">
+            <span class="step-num">02 / CONFIGURE</span>
+            <h3 data-i18n="s2_t">Revise vídeo e metadados</h3>
+            <p data-i18n="s2_p">Escolha o arquivo MP4, ajuste título, legenda, hashtags e privacidade (público, privado ou rascunho) conforme as regras de cada destino.</p>
+          </div>
+          <div class="card spotlight">
+            <span class="step-num">03 / PUBLISH</span>
+            <h3 data-i18n="s3_t">Envie pela API oficial</h3>
+            <p data-i18n="s3_p">Acompanhe o progresso e o status de processamento em tempo real mantendo 100% da propriedade intelectual sobre todo o conteúdo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliance & Legal Hub -->
+    <section id="security" class="reveal">
+      <div class="container">
+        <div class="compliance-box">
+          <div>
+            <div class="section-kicker" data-i18n="sec_kicker">Central de Conformidade &amp; Segurança</div>
+            <h2 data-i18n="sec_title">Documentação oficial exigida por TikTok, Meta e Google</h2>
+            <p class="section-sub" data-i18n="sec_sub">
+              O domínio oficial <strong>insidethemachine.com.br</strong> mantém páginas independentes e acessíveis publicamente para Termos de Serviço, Política de Privacidade e Exclusão de Dados do Usuário.
+            </p>
+            <ul class="compliance-list">
+              <li><span class="check">✓</span> <span data-i18n="sec_l1">Conformidade com Google API Services User Data Policy (incluindo Limited Use).</span></li>
+              <li><span class="check">✓</span> <span data-i18n="sec_l2">URL exclusiva de Instruções de Exclusão de Dados exigida pelo Meta App Review.</span></li>
+              <li><span class="check">✓</span> <span data-i18n="sec_l3">Páginas separadas de Termos e Privacidade validadas para o TikTok for Developers.</span></li>
+              <li><span class="check">✓</span> <span data-i18n="sec_l4">Contato oficial e DPO: contato@insidethemachine.com.br</span></li>
+            </ul>
+          </div>
+
+          <div class="legal-quick-card">
+            <strong data-i18n="legal_box_title">Páginas Oficiais de Verificação</strong>
+            <a href="terms.html">
+              <span data-i18n="nav_terms_full">Termos de Serviço (terms.html)</span>
+              <span>→</span>
+            </a>
+            <a href="privacy.html">
+              <span data-i18n="nav_privacy_full">Política de Privacidade (privacy.html)</span>
+              <span>→</span>
+            </a>
+            <a href="data-deletion.html">
+              <span data-i18n="nav_deletion_full">Exclusão de Dados (data-deletion.html)</span>
+              <span>→</span>
+            </a>
+            <a href="#doacao">
+              <span data-i18n="legal_pix_link">Apoiar com Pix (48069611839)</span>
+              <span>💚</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="brand">
+          <img class="brand-img" src="logo.png" alt="APEX Studio" />
+          <span>APEX Studio</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="/" data-i18n="foot_home">Início</a>
+          <a href="#platforms" data-i18n="nav_platforms">Plataformas</a>
+          <a href="#doacao" data-i18n="foot_pix">Doação Pix</a>
+          <a href="terms.html" data-i18n="nav_terms_label">Termos de Serviço</a>
+          <a href="privacy.html" data-i18n="nav_privacy_label">Política de Privacidade</a>
+          <a href="data-deletion.html" data-i18n="nav_deletion">Exclusão de Dados</a>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>© 2026 APEX Studio • insidethemachine.com.br</span>
+        <span data-i18n="foot_disclaimer">Plataforma independente para criadores. Não afiliada oficialmente ao TikTok, Meta, Google/YouTube ou X.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Chave Pix copiada: 48069611839</div>
+
+  <script>
+    const FALLBACK_LOGO = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300E5FF%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FF2A6D%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpolygon%20points%3D%2250%2C8%2092%2C84%208%2C84%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2242%2C40%2068%2C55%2042%2C70%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E";
+
+    document.querySelectorAll('.brand-img').forEach((img) => {
+      img.addEventListener('error', function () {
+        if (this.dataset.fallbackApplied) return;
+        this.dataset.fallbackApplied = '1';
+        this.src = FALLBACK_LOGO;
+      });
+    });
+
+    // Spotlight cursor effect on cards
+    document.querySelectorAll('.spotlight').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // Scroll reveal
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+    }
+
+    const platformSpecs = {
+      tiktok: {
+        pt: {
+          title: "TikTok Direct & Inbox Publishing",
+          tag: "Content Posting API v2",
+          s1t: "Autenticação OAuth 2.0 Oficial",
+          s1s: "Consentimento explícito na tela oficial do TikTok sem senhas",
+          s2t: "Revisão Pré-Publicação (creator_info)",
+          s2s: "Privacidade, comentários, dueto/costura e legenda escolhidos pelo criador",
+          s3t: "Envio Seguro em Chunks (HTTPS/TLS)",
+          s3s: "Upload MP4/H.264 com confirmação de status em tempo real",
+          scopes: "user.info.basic • video.publish • video.upload",
+          format: "9:16 • 1080p",
+          auth: "OAuth 2.0"
+        },
+        en: {
+          title: "TikTok Direct & Inbox Publishing",
+          tag: "Content Posting API v2",
+          s1t: "Official OAuth 2.0 Authorization",
+          s1s: "Explicit consent directly on TikTok with zero password storage",
+          s2t: "Pre-Publish Creator Review (creator_info)",
+          s2s: "Privacy level, comments, duet/stitch, and caption explicitly set by creator",
+          s3t: "Secure Chunked File Upload (HTTPS/TLS)",
+          s3s: "MP4/H.264 transfer with real-time publishing status confirmation",
+          scopes: "user.info.basic • video.publish • video.upload",
+          format: "9:16 • 1080p",
+          auth: "OAuth 2.0"
+        }
+      },
+      instagram: {
+        pt: {
+          title: "Instagram Reels Publishing",
+          tag: "Instagram Graph API",
+          s1t: "Conexão Meta / Instagram Profissional",
+          s1s: "Autorização granular para contas Creator ou Business conectadas",
+          s2t: "Container de Mídia & Legenda",
+          s2s: "Validação de proporção 9:16, capa e texto antes de publicar o Reel",
+          s3t: "Publicação Segura & Exclusão de Dados",
+          s3s: "Conformidade total com políticas Meta e página dedicada de exclusão",
+          scopes: "instagram_basic • instagram_content_publish • pages_show_list",
+          format: "9:16 Reels",
+          auth: "Meta OAuth"
+        },
+        en: {
+          title: "Instagram Reels Publishing",
+          tag: "Instagram Graph API",
+          s1t: "Meta / Professional Account Login",
+          s1s: "Granular OAuth authorization for connected Creator or Business accounts",
+          s2t: "Media Container & Caption Review",
+          s2s: "Validates 9:16 aspect ratio, cover frame, and caption before publishing",
+          s3t: "Compliant Publishing & Data Deletion",
+          s3s: "Full Meta platform compliance with dedicated User Data Deletion URL",
+          scopes: "instagram_basic • instagram_content_publish • pages_show_list",
+          format: "9:16 Reels",
+          auth: "Meta OAuth"
+        }
+      },
+      facebook: {
+        pt: {
+          title: "Facebook Reels & Page Video",
+          tag: "Meta Graph API",
+          s1t: "Autenticação Oficial para Páginas",
+          s1s: "O administrador seleciona exatamente quais páginas deseja conectar",
+          s2t: "Resumable Video Upload",
+          s2s: "Envio confiável de vídeos curtos com descrição e visibilidade revisadas",
+          s3t: "Controle e Revogação Instantânea",
+          s3s: "Acesso revogável a qualquer momento nas integrações comerciais do Facebook",
+          scopes: "pages_show_list • pages_manage_posts • pages_read_engagement",
+          format: "9:16 / 16:9",
+          auth: "Meta OAuth"
+        },
+        en: {
+          title: "Facebook Reels & Page Video",
+          tag: "Meta Graph API",
+          s1t: "Official Facebook Pages OAuth",
+          s1s: "Page admins explicitly choose which Pages to authorize",
+          s2t: "Resumable Video Upload Flow",
+          s2s: "Reliable upload for Reels and Page videos with verified metadata",
+          s3t: "Instant Revocation & Auditability",
+          s3s: "Permissions revocable anytime in Facebook Business Integrations",
+          scopes: "pages_show_list • pages_manage_posts • pages_read_engagement",
+          format: "9:16 / 16:9",
+          auth: "Meta OAuth"
+        }
+      },
+      youtube: {
+        pt: {
+          title: "YouTube Shorts & Video Upload",
+          tag: "YouTube Data API v3",
+          s1t: "Google OAuth 2.0 (Limited Use)",
+          s1s: "Aderente à Política de Dados de Usuário dos Serviços de API do Google",
+          s2t: "Título, Descrição e Privacidade",
+          s2s: "Permite enviar como Privado, Não listado ou Público sob escolha do criador",
+          s3t: "Upload Resumable HTTPS",
+          s3s: "Envio direto ao canal autorizado sem armazenamento permanente do vídeo",
+          scopes: "youtube.upload • youtube.readonly",
+          format: "9:16 Shorts",
+          auth: "Google OAuth"
+        },
+        en: {
+          title: "YouTube Shorts & Video Upload",
+          tag: "YouTube Data API v3",
+          s1t: "Google OAuth 2.0 (Limited Use)",
+          s1s: "Strictly adheres to Google API Services User Data Policy & Limited Use",
+          s2t: "Title, Description & Visibility Controls",
+          s2s: "Supports Private, Unlisted, or Public uploads chosen by the channel owner",
+          s3t: "Resumable HTTPS Upload",
+          s3s: "Direct upload to the authorized channel without selling or sharing data",
+          scopes: "youtube.upload • youtube.readonly",
+          format: "9:16 Shorts",
+          auth: "Google OAuth"
+        }
+      },
+      x: {
+        pt: {
+          title: "X (Twitter) Short Video",
+          tag: "X API v2 • OAuth 2.0 PKCE",
+          s1t: "OAuth 2.0 com PKCE",
+          s1s: "Autorização moderna com tokens de curta duração e escopo restrito",
+          s2t: "Upload de Mídia em Blocos",
+          s2s: "Preparo de MP4 compatível e revisão de texto antes da postagem",
+          s3t: "Postagem Controlada pelo Criador",
+          s3s: "Disparo somente após aprovação explícita no painel do estúdio",
+          scopes: "tweet.read • tweet.write • users.read • media.write",
+          format: "MP4 H.264",
+          auth: "OAuth PKCE"
+        },
+        en: {
+          title: "X (Twitter) Short Video",
+          tag: "X API v2 • OAuth 2.0 PKCE",
+          s1t: "OAuth 2.0 with PKCE",
+          s1s: "Modern authorization with short-lived tokens and minimal scopes",
+          s2t: "Chunked Media Upload",
+          s2s: "MP4 compatibility check and post copy review before publishing",
+          s3t: "Creator-Controlled Publishing",
+          s3s: "Posts are only published after explicit user confirmation",
+          scopes: "tweet.read • tweet.write • users.read • media.write",
+          format: "MP4 H.264",
+          auth: "OAuth PKCE"
+        }
+      }
+    };
+
+    const translations = {
+      pt: {
+        nav_platforms: "Plataformas",
+        nav_features: "Recursos",
+        nav_security: "Conformidade",
+        nav_terms: "Termos",
+        nav_privacy: "Privacidade",
+        nav_deletion: "Exclusão de Dados",
+        nav_terms_label: "Termos de Serviço",
+        nav_privacy_label: "Política de Privacidade",
+        nav_terms_full: "Termos de Serviço (terms.html)",
+        nav_privacy_full: "Política de Privacidade (privacy.html)",
+        nav_deletion_full: "Exclusão de Dados (data-deletion.html)",
+        eyebrow: "Hub Oficial de Publicação • APIs Oficiais & OAuth 2.0",
+        hero_title: "Um único estúdio para todas as suas plataformas de vídeo.",
+        hero_sub: "Prepare, revise metadados, defina privacidade e publique vídeos curtos com segurança em múltiplas redes sociais usando fluxos oficiais OAuth 2.0 — sempre sob controle total do criador.",
+        cta_platforms: "Ver Integrações Oficiais",
+        cta_security: "Transparência & APIs",
+        pix_title: "Apoie o APEX Studio via Pix",
+        pix_badge: "DOAÇÃO VOLUNTÁRIA",
+        pix_desc: "Curtiu o projeto? Qualquer contribuição ajuda a manter o domínio, a infraestrutura e novas integrações para criadores.",
+        pix_label: "Chave Pix (Copia e Cola)",
+        pix_copy: "Copiar Chave Pix",
+        pix_copied: "Chave Copiada!",
+        scope_label: "Escopos Mínimos Solicitados (Least Privilege)",
+        m_format: "Formato Ideal",
+        m_auth: "Protocolo",
+        m_control: "Ação do Criador",
+        trust_1: "HTTPS obrigatório com TLS válido",
+        trust_2: "OAuth 2.0 oficial • zero senhas",
+        trust_3: "Exclusão de dados em página dedicada",
+        trust_4: "Conformidade TikTok, Meta e Google",
+        plat_kicker: "Ecossistema Multiplataforma",
+        plat_title: "Preparado para aprovação e operação nas principais APIs do mundo",
+        plat_sub: "O APEX Studio padroniza seu fluxo de publicação respeitando individualmente as regras de autenticação, permissões e revisão de cada plataforma.",
+        pc_tiktok: "Suporte à Content Posting API com consulta de creator_info, escolha explícita de privacidade e envio como rascunho ou publicação direta.",
+        pc_meta: "Integração para Instagram Reels e Páginas do Facebook via Facebook Login OAuth, respeitando permissões granulares e exclusão de dados.",
+        pc_yt: "Upload autorizado via Google OAuth 2.0 em estrita conformidade com a Política de Dados de Usuário e Requisitos de Uso Limitado do Google.",
+        pc_x: "Arquitetura modular pronta para publicação de clipes curtos no X e novas redes sociais, centralizando legendas e status num só painel.",
+        feat_kicker: "Engenharia de Produção",
+        feat_title: "Do arquivo final ao vídeo publicado sem perder controle",
+        f1_t: "Validação Automática de Mídia",
+        f1_p: "Verifica resolução 9:16, codec MP4/H.264, taxa de quadros e tamanho do arquivo antes de iniciar o upload em cada plataforma.",
+        f2_t: "Zero Publicação Oculta",
+        f2_p: "Nenhuma postagem ocorre sem confirmação do criador. Legendas, visibilidade e opções de interação permanecem sempre transparentes.",
+        f3_t: "Uso Estrito dos Dados da API",
+        f3_p: "Os dados obtidos das APIs do TikTok, Meta e Google são usados exclusivamente para autenticar e publicar os vídeos solicitados pelo usuário.",
+        f4_t: "Revogação Imediata & LGPD",
+        f4_p: "O titular pode desconectar sua conta a qualquer momento diretamente na plataforma social ou solicitar remoção completa via página dedicada.",
+        wf_kicker: "Como Funciona",
+        wf_title: "Fluxo transparente em 3 passos",
+        s1_t: "Autorize via OAuth 2.0",
+        s1_p: "Conecte sua conta TikTok, Meta (Instagram/Facebook), YouTube ou X nas telas oficiais de consentimento sem nunca informar sua senha ao APEX Studio.",
+        s2_t: "Revise vídeo e metadados",
+        s2_p: "Escolha o arquivo MP4, ajuste título, legenda, hashtags e privacidade (público, privado ou rascunho) conforme as regras de cada destino.",
+        s3_t: "Envie pela API oficial",
+        s3_p: "Acompanhe o progresso e o status de processamento em tempo real mantendo 100% da propriedade intelectual sobre todo o conteúdo.",
+        sec_kicker: "Central de Conformidade & Segurança",
+        sec_title: "Documentação oficial exigida por TikTok, Meta e Google",
+        sec_sub: "O domínio oficial insidethemachine.com.br mantém páginas independentes e acessíveis publicamente para Termos de Serviço, Política de Privacidade e Exclusão de Dados do Usuário.",
+        sec_l1: "Conformidade com Google API Services User Data Policy (incluindo Limited Use).",
+        sec_l2: "URL exclusiva de Instruções de Exclusão de Dados exigida pelo Meta App Review.",
+        sec_l3: "Páginas separadas de Termos e Privacidade validadas para o TikTok for Developers.",
+        sec_l4: "Contato oficial e DPO: contato@insidethemachine.com.br",
+        legal_box_title: "Páginas Oficiais de Verificação",
+        legal_pix_link: "Apoiar com Pix (48069611839)",
+        foot_home: "Início",
+        foot_pix: "Doação Pix",
+        foot_disclaimer: "Plataforma independente para criadores. Não afiliada oficialmente ao TikTok, Meta, Google/YouTube ou X.",
+        toast_copied: "Chave Pix copiada: 48069611839"
+      },
+      en: {
+        nav_platforms: "Platforms",
+        nav_features: "Features",
+        nav_security: "Compliance",
+        nav_terms: "Terms",
+        nav_privacy: "Privacy",
+        nav_deletion: "Data Deletion",
+        nav_terms_label: "Terms of Service",
+        nav_privacy_label: "Privacy Policy",
+        nav_terms_full: "Terms of Service (terms.html)",
+        nav_privacy_full: "Privacy Policy (privacy.html)",
+        nav_deletion_full: "User Data Deletion (data-deletion.html)",
+        eyebrow: "Official Publishing Hub • Official APIs & OAuth 2.0",
+        hero_title: "One unified studio for every short-form video platform.",
+        hero_sub: "Prepare clips, review metadata, set privacy controls, and securely publish short-form videos across multiple social platforms via official OAuth 2.0 flows — always under full creator control.",
+        cta_platforms: "Explore Official Integrations",
+        cta_security: "Trust & API Compliance",
+        pix_title: "Support APEX Studio via Pix",
+        pix_badge: "VOLUNTARY DONATION",
+        pix_desc: "Enjoying the project? Any voluntary contribution helps sustain hosting, custom domain, and new creator integrations.",
+        pix_label: "Pix Key (Brazil Instant Transfer)",
+        pix_copy: "Copy Pix Key",
+        pix_copied: "Key Copied!",
+        scope_label: "Minimum Requested Scopes (Least Privilege)",
+        m_format: "Target Format",
+        m_auth: "Auth Protocol",
+        m_control: "Creator Control",
+        trust_1: "Enforced HTTPS with valid TLS",
+        trust_2: "Official OAuth 2.0 • zero passwords",
+        trust_3: "Dedicated User Data Deletion URL",
+        trust_4: "TikTok, Meta & Google ready",
+        plat_kicker: "Multi-Platform Ecosystem",
+        plat_title: "Built to comply with the world's leading social video APIs",
+        plat_sub: "APEX Studio unifies your publishing workflow while strictly honoring each platform's individual authentication, permission, and review standards.",
+        pc_tiktok: "Supports TikTok Content Posting API with creator_info checks, explicit privacy choices, and draft or direct publishing flows.",
+        pc_meta: "Built for Instagram Reels and Facebook Pages via official Meta OAuth with granular permissions and dedicated User Data Deletion instructions.",
+        pc_yt: "Authorized YouTube Shorts uploads via Google OAuth 2.0 in strict compliance with Google API Services User Data Policy & Limited Use requirements.",
+        pc_x: "Modular pipeline ready for X video publishing and future creator platforms, centralizing captions and status tracking.",
+        feat_kicker: "Production Engineering",
+        feat_title: "From final export to published video without losing ownership",
+        f1_t: "Automated Pre-Flight Validation",
+        f1_p: "Checks 9:16 resolution, MP4/H.264 compatibility, frame rate, and file limits prior to uploading to each target network.",
+        f2_t: "Zero Hidden Publishing",
+        f2_p: "No video is ever posted without explicit creator action. Captions, visibility, and interaction toggles remain transparent.",
+        f3_t: "Strict API Data Minimization",
+        f3_p: "Data received from TikTok, Meta, and Google APIs is used strictly to authenticate your session and publish user-initiated videos.",
+        f4_t: "Instant Revocation & Privacy Rights",
+        f4_p: "Creators can revoke permissions anytime inside their social platform settings or request full data removal on our dedicated page.",
+        wf_kicker: "How It Works",
+        wf_title: "Transparent publishing in 3 steps",
+        s1_t: "Authorize via OAuth 2.0",
+        s1_p: "Connect TikTok, Meta (Instagram/Facebook), YouTube, or X through official consent screens without ever sharing your password.",
+        s2_t: "Review video & metadata",
+        s2_p: "Select your MP4 clip, write captions, configure hashtags, and choose visibility (public, private, or draft) per destination.",
+        s3_t: "Publish via official API",
+        s3_p: "Track upload progress and processing confirmation in real time while retaining 100% ownership of your content.",
+        sec_kicker: "Compliance & Security Center",
+        sec_title: "Official documentation built for TikTok, Meta, and Google reviews",
+        sec_sub: "Our verified domain insidethemachine.com.br hosts independent, publicly accessible pages for Terms of Service, Privacy Policy, and User Data Deletion.",
+        sec_l1: "Full adherence to Google API Services User Data Policy (including Limited Use).",
+        sec_l2: "Dedicated User Data Deletion Instructions URL required for Meta App Review.",
+        sec_l3: "Separate Terms of Service and Privacy Policy URLs verified for TikTok for Developers.",
+        sec_l4: "Official support & privacy contact: contato@insidethemachine.com.br",
+        legal_box_title: "Official Verification URLs",
+        legal_pix_link: "Support via Pix (48069611839)",
+        foot_home: "Home",
+        foot_pix: "Pix Donation",
+        foot_disclaimer: "Independent creator platform. Not officially affiliated with TikTok, Meta, Google/YouTube, or X.",
+        toast_copied: "Pix key copied: 48069611839"
+      }
+    };
+
+    let currentLang = 'pt';
+    let currentPlatform = 'tiktok';
+
+    function renderPlatform() {
+      const p = platformSpecs[currentPlatform][currentLang];
+      document.getElementById('simTitle').textContent = p.title;
+      document.getElementById('simApiTag').textContent = p.tag;
+      document.getElementById('simStep1Title').textContent = p.s1t;
+      document.getElementById('simStep1Sub').textContent = p.s1s;
+      document.getElementById('simStep2Title').textContent = p.s2t;
+      document.getElementById('simStep2Sub').textContent = p.s2s;
+      document.getElementById('simStep3Title').textContent = p.s3t;
+      document.getElementById('simStep3Sub').textContent = p.s3s;
+      document.getElementById('simScopes').textContent = p.scopes;
+      document.getElementById('simFormat').textContent = p.format;
+      document.getElementById('simAuth').textContent = p.auth;
+    }
+
+    function selectPlatform(platformKey, btnEl) {
+      currentPlatform = platformKey;
+      document.querySelectorAll('.plat-btn').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPlatform();
+    }
+
+    function setLanguage(lang, savePref = true) {
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      if (savePref) {
+        try { localStorage.setItem('apex_lang', currentLang); } catch (e) {}
+      }
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      document.getElementById('btn-pt').classList.toggle('active', currentLang === 'pt');
+      document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderPlatform();
+    }
+
+    function copyPixKey() {
+      const pixKey = "48069611839";
+      const btn = document.getElementById('copyPixBtn');
+      const label = document.getElementById('copyPixLabel');
+      const icon = document.getElementById('copyPixIcon');
+      const toast = document.getElementById('toast');
+
+      const onSuccess = () => {
+        btn.classList.add('copied');
+        icon.textContent = '✓';
+        label.textContent = translations[currentLang].pix_copied;
+        toast.textContent = translations[currentLang].toast_copied;
+        toast.classList.add('show');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          icon.textContent = '📋';
+          label.textContent = translations[currentLang].pix_copy;
+        }, 2400);
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pixKey).then(onSuccess).catch(() => fallbackCopy(pixKey, onSuccess));
+      } else {
+        fallbackCopy(pixKey, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try { document.execCommand('copy'); callback(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+
+    // Smart initial language detection: international reviewers see EN automatically, PT speakers see PT
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('apex_lang'); } catch (e) {}
+      if (saved === 'pt' || saved === 'en') {
+        setLanguage(saved, false);
+      } else {
+        const browserLang = (navigator.language || 'pt').toLowerCase();
+        setLanguage(browserLang.startsWith('pt') ? 'pt' : 'en', false);
+      }
+    })();
+  </script>
+</body>
+</html>
